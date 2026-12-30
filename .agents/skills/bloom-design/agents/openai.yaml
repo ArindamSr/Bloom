@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bloom Design"
+  short_description: "Check responsive scenes, keyboard use and loading states"
+  default_prompt: "Use $bloom-design. Check Bloom’s responsive layout and accessibility with fictional roles."

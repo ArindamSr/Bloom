@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bloom Privacy"
+  short_description: "Check audience boundaries and family access in Bloom"
+  default_prompt: "Use $bloom-privacy. Review my Bloom changes for unintended access and loss of moderation history."
