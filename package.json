@@ -2,6 +2,11 @@
   "name": "bloom-learning-prototype",
   "version": "0.2.0",
   "private": true,
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "1.14.7"
+    }
+  },
   "type": "module",
   "scripts": {
     "test:ci": "node --test tests/ai.test.js tests/demo.test.js tests/discover.test.js tests/garden.test.js tests/http.test.js tests/local.test.js tests/public-files.test.js tests/release.test.js tests/trusted.test.js",
