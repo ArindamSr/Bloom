@@ -1,5 +1,11 @@
 # Bloom contributor guide
 
+## Review guidelines
+
+For pull requests prioritize unauthorized access, privacy leaks after audience changes, lost work and regressions that prevent a user completing a task. Give the affected role, reproduction steps and file location. Check the generated Worker path as well as shared policy. Keep credentials and personal details out of review comments.
+
+Use the repository skills in `.agents/skills/` when relevant. `$bloom-privacy` traces sharing and revocation. `$bloom-design` checks layout, accessibility and loader behavior. `$bloom-testing` covers isolated regression runs.
+
 Bloom helps learners show how their work changes across attempts. Preserve private drafts, optional sharing, constructive feedback and distinct student, teacher and family experiences. Time spent and posts are never proof of effort. Avoid surveillance, effort scores, public rankings and automatic allegations to families.
 
 ## Choose the right app

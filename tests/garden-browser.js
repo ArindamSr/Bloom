@@ -23,13 +23,18 @@ export function setup(){
     (await import('node:fs')).writeFileSync(process.env.TEMP+'/sky'+width+'.png',Buffer.from(data,'base64'));
    }
    assert.ok(await run('document.documentElement.scrollWidth<=document.documentElement.clientWidth'),String(width));
-   await run('document.querySelector("#try").click()');
+   await run('document.querySelector("#try").focus()');
+   for(const type of ['keyDown','keyUp'])await cdp('Input.dispatchKeyEvent',{type,key:' ',code:'Space',windowsVirtualKeyCode:32});
    assert.ok(await run('document.querySelector("#trial").open'));
+   assert.ok(await run('document.querySelector("#trial").contains(document.activeElement)'));
+   assert.ok(await run('document.querySelector("#trial-title").textContent.trim() && document.querySelector("#trial").getAttribute("aria-labelledby")==="trial-title"'));
+   assert.ok(await run('[...document.querySelectorAll("#trial input,#trial textarea")].every(el=>el.labels.length>0)'));
    await run('document.querySelector("[name=attempt]").value="<img> test";document.querySelector("[name=change]").value="change";document.querySelector("#trial form").requestSubmit()');
    assert.ok(await run('document.querySelector("#trial li strong")?.textContent==="<img> test"'));
    await run('document.querySelector("#clear").click()');
    for(const type of ['keyDown','keyUp'])await cdp('Input.dispatchKeyEvent',{type,key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
    assert.ok(await run('!document.querySelector("#trial").open && !document.querySelector("#trial li")'));
+   assert.ok(await run('document.activeElement===document.querySelector("#try")'));
    assert.ok(await run('getComputedStyle(document.querySelector(".scroll-art"),"::before").backgroundImage.includes("constellation.svg")'));
    await run('document.querySelector("#later").click();document.querySelector("#questions summary").click()');
    assert.ok(await run('document.querySelector(".sheet-two").offsetHeight>0 && document.querySelector("#questions details").open'));

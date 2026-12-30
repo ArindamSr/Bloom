@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bloom Testing"
+  short_description: "Build and test Bloom using isolated local fixtures"
+  default_prompt: "Use $bloom-testing. Run Bloom regression checks and summarize any failures with reproduction steps."
