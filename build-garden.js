@@ -31,6 +31,7 @@ for(const n of ['connected','personal','studio','preferences','identity'])files[
  .replace('if(release)document.addEventListener','document.addEventListener')
  .replace("Authorization:'Bearer '+jwt","'X-Bloom-ID':jwt")
  .replace("import('./studio.js')","import('./studio.js?v=spaces1')")
+ .replace("import('./personal.js')","import('./personal.js?v=controls1')")
  .replaceAll('I’m an adult testing with fictional content.', 'I’m 18 or older and will use only fictional work.')
  .replaceAll('I’m an adult testing with fictional learning content.', 'I’m 18 or older and will use only fictional work.')
  .replace('AbortSignal.timeout(8000)','AbortSignal.timeout(20000)');
@@ -45,7 +46,7 @@ const trial=`<button type="button" id="try">Try a journal entry ↗</button>
 files['personal.css']+='\n#trial{width:min(94%,32rem);max-height:88dvh;overflow:auto;padding:1.4rem;border:0;border-radius:1.5rem;color:#192e27;background:#fffaf0;overflow-wrap:anywhere}#trial::backdrop{background:#123b35aa}#close{float:right}#trial label,#trial input,#trial textarea{display:block;width:100%;margin:1em 0}#trial h2{font-size:1.6rem}#try{margin-top:12px}footer a,.support{overflow-wrap:anywhere}.support{padding:1rem;text-align:center}';
 files['index.html']=clean(get('personal.html')).replace('</head>','<script defer src="/try.js"></script></head>')
 .replace('/personal.css','/personal.css?v=book1')
-.replace('/connected.js','/connected.js?v=book1')
+.replace('/connected.js','/connected.js?v=controls1')
 .replaceAll('/bloom.svg','/bloom.svg?v=book1')
 .replace('<section class="roles-band"', '<div class="scroll-art"><section class="roles-band"')
 .replace('Local preview · Adult test accounts only','Account &amp; privacy details')

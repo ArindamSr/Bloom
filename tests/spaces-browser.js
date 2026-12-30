@@ -4,9 +4,14 @@ export async function checkSpaces({run,resize,cdp}){
  await run(`(async()=>{
   const {studio,profile}=await import('/studio.js'),{initial}=await import('/preferences.js');
   document.querySelector('#login').hidden=true;
-  profile(initial,true);
+  const {attach,refresh}=await import('/personal.js');
+  attach({apply:p=>profile(p,true)});
   window.paint=(role,page)=>{
-   const blank=()=>'',state={displayName:'Robin',role,posts:[],challenges:[],reports:[],requests:[],independent:true};
+   const preferences={...initial,show:'Show',analysis:'Ask each time'};
+   const posts=page==='My journey'?[{id:'test',mine:true,author:'Robin',category:'Arts',body:'First sketch',
+     createdAt:1,share:'private',comments:{}}]:[];
+   const blank=()=>'',state={displayName:'Robin',role,posts,challenges:[],reports:[],requests:[],independent:true,preferences};
+   refresh(state);
    document.querySelector('#space').innerHTML=studio({state,page,filter:'All',esc:String,action:blank,report:blank,category:blank,audience:blank,shares:{},moderation:blank,familyPage:blank});
    return document.querySelector('.desk').dataset.scene;
   };return true;
@@ -21,6 +26,8 @@ export async function checkSpaces({run,resize,cdp}){
     const info=await run(`[document.documentElement.scrollWidth-document.documentElement.clientWidth,getComputedStyle(document.body).backgroundImage,document.querySelector('.rail [aria-current]')?.dataset.page]`);
     assert.ok(info[1].includes('/space-'+scene+'.svg'),role+' '+page);
     assert.equal(info[2],page);
+    assert.ok(await run('document.querySelector("#assistant").hidden && !document.querySelector("[data-tutor]")'),role+' '+page+' should have no hosted AI shortcuts');
+    if(page==='My journey')assert.ok(await run('document.querySelector("#space").textContent.includes("First sketch")'));
     assert.ok(info[0]<2,role+' '+page+' '+width+' overflow '+info[0]);
     if(process.env.BLOOM_SKY&&[375,1380].includes(width)&&['garden','moon','feedback'].includes(scene)){
      await new Promise(r=>setTimeout(r,120));
