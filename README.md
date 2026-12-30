@@ -12,7 +12,20 @@
 
 The [GitHub workflow](.github/workflows/bloom.yml) checks pushes to main and pull requests. It scans tracked paths and text for common credential patterns, builds the Worker and runs regression and keyboard tests with fictional data. It has read-only repository permissions and no deployment step. Monday runs at 02:17 UTC and manual runs also check the dependency lockfile for advisories. GitHub may delay scheduled runs.
 
-Use `@codex review` on a pull request when the GitHub integration has access. A posted request is distinct from a completed review. [Review guidelines](AGENTS.md) explain how to assess privacy and usability regressions.
+### Review and test evidence
+
+| Change | Review request | Passing GitHub Actions run |
+| --- | --- | --- |
+| [#1 · Hide unavailable AI controls in hosted workspaces](https://github.com/ArindamSr/Bloom/pull/1) | [`@codex review`](https://github.com/ArindamSr/Bloom/pull/1#issuecomment-8218828333) | [396e7a3](https://github.com/ArindamSr/Bloom/actions/runs/52770163560) |
+| [#2 · Check family thread privacy after unlinking](https://github.com/ArindamSr/Bloom/pull/2) | [`@codex review`](https://github.com/ArindamSr/Bloom/pull/2#issuecomment-8218848870) | [1b35734](https://github.com/ArindamSr/Bloom/actions/runs/52770167235) |
+
+These requests cover each PR's changes. See the PR conversations for any completed reviews and [AGENTS.md](AGENTS.md) for the review criteria.
+
+The [first manual audit](https://github.com/ArindamSr/Bloom/actions/runs/52738359746) flagged a transitive gRPC dependency. After the [lockfile fix](https://github.com/ArindamSr/Bloom/commit/45d4cd7), the [manual rerun passed](https://github.com/ArindamSr/Bloom/actions/runs/52770117557). At that revision, 52 local Node tests passed alongside browser checks at six widths. These checks use fictional data and do not exercise live Google sign-in or production Firebase.
+
+Two separate ChatGPT tasks are scheduled to check public site availability daily and review repository changes on Mondays. Their execution history is private.
+
+### Codex skills
 
 | Repository skill | Example request |
 | --- | --- |
@@ -25,9 +38,11 @@ Use `@codex review` on a pull request when the GitHub integration has access. A 
 Use Node.js 24 and npm. Run the following from the repository root. The browser checks use Chrome. Set `BLOOM_CHROME` to the Chrome executable if it is outside the default Windows location.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
+node scripts/check-public-files.js
 node build-garden.js
-node --test tests/garden.test.js
+node sites/bloom-garden/scripts/validate-artifact.mjs
+npm run test:ci
 node tests/browser.js --garden
 node tests/browser.js --loader
 ```
