@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test:ci": "node --test tests/ai.test.js tests/demo.test.js tests/discover.test.js tests/garden.test.js tests/http.test.js tests/local.test.js tests/public-files.test.js tests/release.test.js tests/trusted.test.js",
     "start": "node app-server.js",
     "test:google": "node tests/emulator.js --google",
     "open": "node tests/emulator.js --google --open",
