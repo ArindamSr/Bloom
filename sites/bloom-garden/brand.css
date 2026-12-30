@@ -1,0 +1,40 @@
+
+.personal .brand.bloom-signature{display:inline-flex;gap:0;align-items:center;width:clamp(126px,11vw,162px);line-height:1;flex:none;color:#103e35}
+.bloom-signature .book-flower{width:26%;margin-right:4%}
+.bloom-signature .bloom-type{width:70%;margin-top:2%}
+.personal .garden-end .brand.bloom-signature{color:#fff3d9;width:166px}
+.garden-end .page-left{fill:#88dcb1}
+.garden-end .page-right{fill:#45b898}
+@media(max-width:560px){
+ .personal:has(#login:not([hidden])) .brand.bloom-signature,.personal .brand.bloom-signature{width:109px;gap:0}
+}
+@media(max-width:355px){.personal:has(#login:not([hidden])) .brand.bloom-signature{width:91px}}
+#bloom-wait{position:fixed;inset:auto 0 max(24px,env(safe-area-inset-bottom));width:fit-content;max-width:calc(100vw - 24px);margin:auto;z-index:10000;display:flex;align-items:center;gap:13px;pointer-events:none;padding:10px 22px 10px 12px;border:2px solid #173e36;border-radius:42px;background:#fff7e4;color:#103e35;box-shadow:0 4px 0 #173e36,0 14px 42px #102f2730;font:650 1rem/1.35 system-ui,sans-serif}
+#bloom-wait[hidden]{display:none!important}
+#bloom-wait svg{width:48px;flex-shrink:0;overflow:visible}
+#bloom-wait path{transform-origin:50px 85px;animation:unfold-page 1.65s cubic-bezier(.45,0,.16,1) infinite}
+#bloom-wait .page-left,#bloom-wait .petal-left{--fold:24deg}
+#bloom-wait .page-right,#bloom-wait .petal-right{--fold:-24deg}
+#bloom-wait :is(.petal-left,.petal-right){animation-name:open-petal}
+#bloom-wait .gleam{transform-origin:50px 19px;animation-name:idea-spark}
+.personal:has(#login[hidden]):has(#space:empty[aria-busy]):has(#bloom-wait:not([hidden])){
+ background:radial-gradient(ellipse at center,#fff8e8 10%,#fff1db80 75%),#809af4 url('/constellation.svg') center/cover
+}
+.personal:has(#space:empty[aria-busy]) #bloom-wait{
+ top:44%;bottom:auto;transform:translateY(-50%);padding:0;flex-direction:column;
+ gap:24px;background:none;box-shadow:none;border:none;color:#103e35;font-size:1.1rem
+}
+.personal:has(#space:empty[aria-busy]) #bloom-wait svg{width:104px}
+.personal:has(#space:empty[aria-busy]) #bloom-wait:before{
+ content:"";position:absolute;z-index:-1;top:-26px;width:208px;height:148px;
+ border:2px dashed #24675380;border-radius:50%;transform:rotate(-16deg);
+ background:#fff8e8;box-shadow:0 0 0 10px #fff8e8
+}
+.personal:has(#space:empty[aria-busy]) #bloom-wait span{background:#fff8e8;padding:8px 16px;border-radius:24px}
+@keyframes unfold-page{0%,100%{transform:rotate(var(--fold)) scale(.75)}44%,70%{transform:rotate(0) scale(1)}}
+@keyframes open-petal{0%,100%{transform:translateY(8px) rotate(var(--fold)) scale(.46)}49%{transform:scale(1.04)}61%,73%{transform:scale(1)}}
+@keyframes idea-spark{0%,23%{transform:translateY(25px) scale(.25);opacity:0}51%{transform:translateY(-4px) scale(1.25) rotate(90deg);opacity:1}64%,78%{transform:rotate(180deg)}100%{transform:translateY(18px) scale(.15) rotate(180deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#bloom-wait path{animation:none}}
+.personal[data-motion=Reduced] #bloom-wait path{animation:none}
+.personal #space[aria-busy]{opacity:1}
+@media print{#bloom-wait{display:none!important}}
