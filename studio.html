@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7f0">
+<title>Bloom · A living learning journal</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/studio.css"><link rel="icon" href="/bloom.svg">
+<script src="/app-sdk.js" defer></script><script src="/auth-sdk.js" defer></script>
+<script type="module" src="/connected.js"></script></head>
+<body class="connected independent studio"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><div class="brand"><img src="/bloom.svg" width="36" alt="">Bloom</div>
+<div class="row"><span id="profile"></span><button id="logout" hidden>Sign out</button></div></div></header>
+<main tabindex="-1" class="wrap" id="main">
+<section id="login">
+<div class="cover"><div class="eyebrow">A living learning journal</div>
+<h1>Some progress<br>takes <em>another try.</em></h1>
+<p>From the first messy sketch to the moment it clicks. Keep the whole story.</p>
+<img src="/garden.svg" alt=""></div>
+<article><img src="/bloom.svg" alt="" width="46">
+<h2>Welcome to Bloom</h2>
+<p>Keep your work private, ask for a hint or share a small win with family.</p>
+<form><button id="start" disabled class="primary"><svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path fill="currentColor" d="M22 12.2c0-.8-.1-1.5-.2-2.2H12v4h5.6c-.7 2.5-2.7 4-5.6 4a6 6 0 1 1 4.2-10.3l3-3A10.2 10.2 0 1 0 12 22.2c6.1 0 10-4.3 10-10z"/></svg>Continue with Google</button></form>
+<small>Join as a student, teacher or parent. Returning? Use the same Google account.</small>
+<details><summary>About this local test</summary><p>Real Google sign-in may create a Firebase Auth account. Use adult test accounts and fictional content. Journal data resets when the local server stops.</p></details></article>
+</section>
+<p id="message" role="status" aria-live="polite"></p><section id="space"></section>
+</main></body></html>

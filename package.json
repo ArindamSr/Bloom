@@ -1,0 +1,37 @@
+{
+  "name": "bloom-learning-prototype",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node app-server.js",
+    "test:google": "node tests/emulator.js --google",
+    "open": "node tests/emulator.js --google --open",
+    "test:open": "node tests/emulator.js --open",
+    "build:sites": "node build-sites.js",
+    "build:linked": "node build-sites.js --linked",
+    "check:release": "node check-release.js",
+    "build:backend": "node build-backend.js",
+    "test:sites": "node tests/browser.js --sites",
+    "test:release": "node tests/emulator.js --release-ui",
+    "test:ai": "node --test tests/ai.test.js",
+    "test:discover": "node --test tests/discover.test.js",
+    "demo": "node server.js",
+    "test": "node --test tests/demo.test.js tests/trusted.test.js tests/local.test.js",
+    "test:browser": "node tests/browser.js",
+    "integration": "node integration.js",
+    "lab": "node tests/emulator.js --lab",
+    "test:lab": "node tests/emulator.js --browser",
+    "test:http": "node --test tests/http.test.js",
+    "test:admin": "node tests/emulator.js --sdk",
+    "test:connected": "node tests/emulator.js --connected",
+    "test:rules": "node tests/emulator.js"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.0.0"
+  },
+  "dependencies": {
+    "firebase-admin": "14.7.0"
+  }
+}

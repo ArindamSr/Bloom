@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 76" color="#103e35"><title>Bloom</title><svg width="76" height="76" class="book-flower" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+ <title>Bloom</title>
+ <path class="page-left" fill="#12836b" d="M2 54C20 53 39 62 48 79V97C24 96 5 85 2 54Z"/>
+ <path class="page-right" fill="#104c40" d="M98 54C80 53 61 62 52 79V97C76 96 95 85 98 54Z"/>
+ <path class="petal-left" fill="#ff7241" d="M47 69C38 57 26 53 14 49C8 39 8 26 10 16C35 20 47 34 47 55Z"/>
+ <path class="petal-right" fill="#ec471e" d="M53 69C62 57 74 53 86 49C92 39 92 26 90 16C65 20 53 34 53 55Z"/>
+ <path class="gleam" fill="#ffb21a" d="M50 1C53 12 56 16 67 19C57 22 53 26 50 38C47 26 43 22 33 19C44 16 47 12 50 1Z"/>
+</svg>
+<svg x="85" y="16" width="203" height="49" class="bloom-type" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 191 46" fill="currentColor" fill-rule="evenodd">
+ <title>Bloom</title>
+ <path d="M2 3H22C38 3 41 18 32 23C44 27 39 44 24 44H2ZM13 12V19H22C28 19 28 12 22 12ZM13 27V35H23C30 35 30 27 23 27Z"/>
+ <path d="M42 1H53V44H42Z"/>
+ <path id="round" d="M73 12C96 12 96 45 73 45C50 45 50 12 73 12ZM73 21C65 21 65 36 73 36C82 36 82 21 73 21Z"/>
+ <path d="M109 12C132 12 132 45 109 45C86 45 86 12 109 12ZM109 21C101 21 101 36 109 36C118 36 118 21 109 21Z"/>
+ <path d="M129 13H139V17C143 11 154 10 159 17C166 8 183 11 183 25V44H172V27C172 19 161 19 161 28V44H151V27C151 19 140 19 140 28V44H129Z"/>
+</svg>
+</svg>

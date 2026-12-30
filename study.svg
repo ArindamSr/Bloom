@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 220" fill="none">
+<!-- Warm afternoon in the study nook -->
+<circle cx="338" cy="156" r="148" fill="#ffca69"/>
+<path fill="#fff7dd" d="M42 94q5-12 22-12 5-22 28-21 20 0 26 19 28-3 31 14zm334-38q2-13 18-14 7-21 24-19 16 1 21 18 21-2 24 15z"/>
+<g fill="#fff9eb"><path d="M136 10q2 18 18 19-16 2-18 20-2-18-17-20 15-1 17-19M470 76q2 14 14 15-12 2-14 15-1-13-13-15 12-1 13-15"/></g>
+<path stroke="#ed6636" stroke-width="4" stroke-linecap="round" d="m174 86 13 4m-6-24 12 12m6-24 4 16"/>
+<g stroke="#242643" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<!-- bun and hair -->
+<path fill="#242643" d="M235 93c-19-34 12-76 56-68 37 7 52 34 49 76l-36 23-55-12z"/>
+<path fill="#242643" d="M296 36c-5-34 61-43 60 2 0 27-25 32-25 32z"/>
+<path d="M305 34q15 4 26 24" stroke="#ec754d" stroke-width="7"/>
+<path d="M340 20q11 9 2 22m-9-26 2 7" stroke="#51516a" stroke-width="3"/>
+<!-- sweater -->
+<path fill="#9785e6" d="M253 111q-19-3-34 16l-18 34-18-17-37 31q14 34 47 37h160c34 0 48-17 32-49-9-21-28-51-66-54z"/>
+<path d="m229 153-16 37m-11-28 4 10m148-25-14 25"/>
+<path fill="#715ec7" stroke="none" d="m231 152-7 40h-18zm90-23q-15 37-40 52l40 2z"/>
+<!-- neck and face -->
+<path fill="#d87642" d="m269 102 4 20q24 24 45-9l-15-28z"/>
+<path fill="#ee935d" d="M240 61q-3 14-10 24l5 4c1 23 15 36 31 33 21-4 31-23 31-23 20 3 22-26 3-21l-7 7-5-14q-32-9-32-23z"/>
+<path fill="#242643" d="M241 47q-14 10-16 29 21-6 31-26 6 29 36 31l-9-41z"/>
+<path d="M267 104q-4 6-12 4m-11-28 7 1m22 1 7-2m20 10 3-3"/>
+<path fill="#f48356" stroke="none" d="M287 99a8 5 0 1 1-16 0 8 5 0 1 1 16 0"/>
+<g stroke-width="2"><circle cx="242" cy="90" r="11"/><circle cx="274" cy="92" r="12"/><path d="m253 90 9 1m24-4 13-5m-56 7 1 2m28-1 1 2"/></g>
+<circle cx="302" cy="99" r="4" fill="#ffdc76"/>
+<path d="M269 128q27 26 54-15" stroke="#e3d7fc" stroke-width="6"/>
+<!-- notebook -->
+<path fill="#242643" d="m66 206 391 1 23 15H32z"/>
+<path fill="#f9ba43" d="M98 201h241l17 15H80Z" stroke="none"/>
+<path fill="#fff9df" d="m111 184 107 13 104-13 25 26H100z"/>
+<path fill="#fff" d="M119 173q60-2 99 24 58-22 101-19l23 26q-59-6-121 6-43-13-117-8z"/>
+<path stroke="#9c95bf" stroke-width="1.6" d="m123 192 33 1m-25-8 22 2m80 14 19-4m-13-3 14-3"/>
+<!-- writing hand -->
+<path fill="#ee935d" d="M198 153q-12-15-23-11l-17 9q-8 4-7 16l4 16q12 8 30-5l19-17z"/>
+<path fill="#ffcb53" d="m148 129 7-5 43 56 3 12-10-7z"/>
+<path fill="#f8f0d5" d="m191 185 7-5 3 12z"/>
+<path fill="#ee935d" d="m161 160 21-4q13-1 9 8l-17 5 8 8"/>
+<path fill="#b4a5f4" d="m191 140 15 10-15 33-18-5z"/>
+<!-- resting arm and hand -->
+<path fill="#ee935d" d="M324 181q-45-12-55-6l-17 11q-4 6 4 6l18-6-14 12q-2 5 7 5l19-7 16 5 28-3z"/>
+<path fill="#9785e6" d="M345 149q-8 3-16 17l-26 1-6 35q30 12 68 3 42-9 9-60"/>
+<path fill="#b4a5f4" d="m306 166 14 1-9 39-15-3z"/>
+<!-- book stack and mug -->
+<path fill="#f17143" d="M59 194h69v14H59a7 7 0 0 1 0-14z"/>
+<path fill="#fff3cb" d="M127 197H62q-5 5 0 8h65"/>
+<path fill="#62998a" d="M48 177h72q10 7 0 17H48z"/>
+<path fill="#fff" d="M49 180h68q4 6 0 11H49"/>
+<path fill="#f4a346" d="M81 143v-32h6v32m10 0 7-42 6 1-6 41"/>
+<path d="M82 138q-29-8-22 16 4 9 21 5" stroke-width="6"/>
+<path fill="#fff4d9" d="M72 131h41l-4 46H78z"/>
+<path fill="#e96738" stroke="none" d="M91 149q-11-10-11 1 0 7 12 14 11-8 11-15 0-9-12 0"/>
+<!-- houseplant -->
+<path fill="#3e856d" d="M441 173q-50-31-47-65 38 3 47 65m4-2q38-5 59-44-43-6-59 44"/>
+<path fill="#69a581" d="M443 155q-25-50-6-84 34 25 6 84"/>
+<path d="m441 108 3 76m-35-54 34 48 34-37"/>
+<path fill="#ee6b39" d="M412 165h61l-9 43h-44z"/>
+<path fill="#ff9966" d="M408 158h69v12h-69z"/>
+<path d="m430 180 2 18m10-18v18m13-18-2 18" stroke="#ffd48b" stroke-width="3"/>
+</g></svg>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloom — Firebase development</title>
+<link rel="icon" href="/bloom.svg">
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/sdk/app.js"></script>
+<script defer src="/sdk/auth.js"></script>
+<script defer src="/sdk/database.js"></script>
+<script defer src="/src/firebase-adapter.js"></script>
+</head>
+<body>
+<div class="demo"><strong>Firebase development</strong> Separate from the local simulation</div>
+<main class="wrap"><section class="narrow">
+<div class="brand"><img src="/bloom.svg" alt="" width="38" height="38">Bloom</div>
+<h1>Check school access</h1>
+<p>For authorized fictional test accounts only. Google sign-in can create a Firebase Auth user. Use only after approval. This page can only read school data.</p>
+<article class="card">
+<label>School ID<input id="school" autocomplete="off" placeholder="Assigned school ID"></label>
+<div class="row"><button id="login" class="primary" disabled>Sign in with Google</button>
+<button id="logout" hidden>Sign out</button></div>
+<p id="status" role="status">Checking local configuration…</p>
+</article>
+<section id="reader" class="card" hidden>
+<h2>Read authorized posts</h2>
+<label>Collection<select id="collection"></select></label>
+<label id="classLabel">Assigned class ID<input id="classId"></label>
+<label id="childLabel">Student UID<input id="studentId"></label>
+<button class="primary" id="load">Read recent posts</button>
+<div id="posts" aria-live="polite"></div>
+</section>
+</section></main>
+</body></html>

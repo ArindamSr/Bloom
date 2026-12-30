@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+ <title>Bloom</title>
+ <path class="page-left" fill="#12836b" d="M2 54C20 53 39 62 48 79V97C24 96 5 85 2 54Z"/>
+ <path class="page-right" fill="#104c40" d="M98 54C80 53 61 62 52 79V97C76 96 95 85 98 54Z"/>
+ <path class="petal-left" fill="#ff7241" d="M47 69C38 57 26 53 14 49C8 39 8 26 10 16C35 20 47 34 47 55Z"/>
+ <path class="petal-right" fill="#ec471e" d="M53 69C62 57 74 53 86 49C92 39 92 26 90 16C65 20 53 34 53 55Z"/>
+ <path class="gleam" fill="#ffb21a" d="M50 1C53 12 56 16 67 19C57 22 53 26 50 38C47 26 43 22 33 19C44 16 47 12 50 1Z"/>
+</svg>

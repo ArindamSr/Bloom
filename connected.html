@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloom — School community</title>
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/bloom.svg">
+<script src="/app-sdk.js" defer></script><script src="/auth-sdk.js" defer></script>
+<script type="module" src="/connected.js"></script></head>
+<body class="connected"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><div class="brand"><img src="/bloom.svg" width="38" alt="">Bloom</div>
+<div class="row"><span id="profile"></span><button id="logout" hidden>Sign out</button></div></div></header>
+<main tabindex="-1" class="wrap" id="main">
+<section id="login">
+<div class="welcome"><div class="eyebrow">Bloom · School community</div>
+<h1>Every step tells a story.</h1>
+<p>Keep a private learning journey. Share a breakthrough, ask your teacher for feedback or bring your family along.</p>
+<img src="/study.svg" alt=""></div>
+<div class="card"><h2>Join your school</h2><p>Sign in or register with the Google account your school invited.</p>
+<form><label>School ID<input id="school" required maxlength="128" pattern="[A-Za-z0-9_\-]+" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="schoolHint"></label>
+<small id="schoolHint">Use the ID supplied by your school office.</small>
+<button id="start" disabled class="primary">Continue with Google</button></form>
+<p>New here? Your invitation opens the right registration form. Your school must approve your access.</p>
+<details><summary>Before you continue</summary><p>Signing in can create a Firebase account. Bloom uses your verified Google address to check your invitation. Your email stays out of the learning feed. Ask your school about its privacy notice or account deletion before joining.</p></details></div>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="space"></section></main></body></html>

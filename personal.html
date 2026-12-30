@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A learning journal for students, teachers and families. Record attempts, explore your progress and choose who sees each step.">
+<meta name="theme-color" content="#f8f7f0">
+<title>Bloom · More than a mark</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/studio.css"><link rel="icon" href="/bloom.svg">
+<script src="/app-sdk.js" defer></script><script src="/auth-sdk.js" defer></script>
+<script type="module" src="/connected.js"></script><link rel="stylesheet" href="/personal.css"></head>
+<body class="connected independent studio personal"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><div class="brand"><img src="/bloom.svg" width="36" alt="">Bloom</div>
+<nav class="front-nav" aria-label="Explore Bloom"><a href="#people">Who it’s for</a><a href="#story">Inside Bloom</a><a href="#questions">FAQ</a><a class="join-link" href="#start">Sign in</a></nav>
+<div class="row"><button id="customize" hidden>My Bloom</button><button id="assistant" hidden>✦ AI studio</button><span id="profile"></span><button id="logout" hidden>Sign out</button></div></div></header>
+<main tabindex="-1" class="wrap" id="main">
+<section id="login" class="front">
+<div class="intro-spread" id="welcome">
+<div class="opening">
+<span class="edition"><img src="/bloom.svg" width="22" alt=""> A learning journal for every pursuit</span>
+<h1>More than <br>a <em>mark.</em></h1>
+<p>Keep the first try, the wrong turn and the moment it clicks. Bloom brings your progress in class, on the field and in the studio into one story.</p>
+<!-- sign-in -->
+<form><button id="start" disabled class="primary"><svg viewBox="0 0 24 24" width="21" aria-hidden="true"><circle fill="#fff" cx="12" cy="12" r="12"/><path fill="#4285f4" d="M21 12q0-1-.2-1.7H12v3.5h5a4.5 4.5 0 0 1-2 3v2.5h3Q21 17 21 12"/><path fill="#34a853" d="M12 21q3.6 0 6-2l-3-2.4a5.6 5.6 0 0 1-8.3-2.9h-3v2.4Q6.5 21 12 21"/><path fill="#fbbc05" d="M6.8 13.7a6 6 0 0 1 0-3.4V8h-3a9 9 0 0 0 0 8z"/><path fill="#ea4335" d="M6.8 10.3a5.5 5.5 0 0 1 8.9-2.4l2.8-2.6A9 9 0 0 0 3.8 8z"/></svg>Continue with Google</button></form>
+<small>New here? Pick a profile after signing in. Returning? Use the same Google account.</small>
+<details class="test-info"><summary>Local preview · Adult test accounts only</summary><p>Google sign-in is real and can create a Firebase Auth account. Use fictional work. The journal resets when the local server stops.</p></details>
+<!-- end sign-in -->
+</div>
+<figure class="cover-print"><img width="850" height="850" fetchpriority="high" src="/garden.svg#journal" alt="A student sketches a rocket as paper planes and planets spring from her notebook."><figcaption>Every try counts.</figcaption></figure>
+</div>
+<section class="roles-band" id="people" aria-labelledby="people-title">
+<div class="chapter"><h2 id="people-title">One journal.<br>Three perspectives.</h2><p>You decide what to share. A teacher can offer a hint, and family can cheer you on in a separate conversation.</p></div>
+<div class="people-grid">
+<section><div class="portrait"><img src="/garden.svg#student" width="500" height="500" alt="A learner examines a rocket model."><span>Student</span></div><h3>Keep the rough drafts</h3><p>Link a new attempt to the last one. Compare what changed, plan a next step or try a quiet focus session.</p></section>
+<section><div class="portrait"><img src="/garden.svg#teacher" width="500" height="500" alt="A teacher points to a diagram."><span>Teacher</span></div><h3>Give a timely hint</h3><p>Find requests for feedback, ask one useful question or turn a lesson idea into an optional challenge.</p></section>
+<section><div class="portrait"><img src="/garden.svg#parent" width="500" height="500" alt="A parent listens as a learner shares a project."><span>Parent</span></div><h3>Notice the little things</h3><p>See only moments shared with family. Ask what felt different and leave encouragement in the family thread.</p></section>
+</div></section>
+<section class="paper-story" id="story" aria-labelledby="story-title">
+<div><span class="edition">Inside a journal · Fictional example</span><h2 id="story-title">The flight of a paper plane.</h2><p>Two attempts. One small change. Explore how an idea gets better.</p>
+<svg viewBox="0 0 360 105" aria-hidden="true"><path d="M2 99C75-19 156 127 103 80S177 90 241 36" stroke="#fad158" stroke-width="3" stroke-dasharray="6 7" fill="none"/><path d="M220 23L350 5l-72 85-12-38z" fill="#fff9d9"/><path d="M266 52L350 5l-89 34-5 39Z" fill="#ff8d65"/></svg></div>
+<fieldset><legend>Explore the attempts</legend>
+<input type="radio" name="sample" id="first" checked><label for="first">First try</label>
+<input type="radio" name="sample" id="later"><label for="later">Next try</label>
+<div class="sheet-one"><small>Projects · Private</small><h3>A nose dive</h3><p>My plane turned left and landed under the table. Looking down the middle, I noticed one wing was wider.</p><strong>Next step</strong><p>Fold both wings against the same edge.</p></div>
+<div class="sheet-two"><small>Projects · Shared with family</small><h3>Past the table!</h3><p>I lined up the wings this time. The plane flew straight. I wonder if changing the nose will make it glide longer.</p><strong>Family reply</strong><p>How did you spot the difference in the wings?</p></div>
+</fieldset></section>
+<section class="front-answers" id="questions"><h2>Good to know</h2><div>
+<details><summary>Who can see an attempt?</summary><p>Attempts start private. Choose the learning feed, linked family, both or just yourself. The feed includes all students and teachers in the community. Family replies stay separate.</p></details>
+<details><summary>Do I need to use AI?</summary><p>No. The journal, focus timer, activities and feedback work without AI. The optional AI studio uses a provider and key you choose. Review prompts before sending. Provider charges and data policies may apply.</p></details>
+<details><summary>Does Bloom measure effort?</summary><p>No. A timer can help you set aside time. A journal can help you reflect. Neither proves how hard you worked.</p></details>
+<details><summary>What if a reply feels wrong?</summary><p>Report it from the conversation. A reviewer can see the reported text and reason. Appeals need a different reviewer. Family members receive no automatic allegation.</p></details>
+</div></section>
+<footer><div class="brand"><img src="/bloom.svg" width="30" alt="">Bloom</div><a href="#welcome">Back to top</a></footer>
+</section>
+<p id="message" role="status" aria-live="polite"></p><section id="space"></section>
+</main><dialog id="personalize" aria-labelledby="panelTitle"></dialog></body></html>

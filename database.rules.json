@@ -1,0 +1,67 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "schools": {
+      "$school": {
+        "members": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid && root.child('schools').child($school).child('members').child($uid).child('active').val() === true"
+          }
+        },
+        "privatePosts": {
+          "$student": {
+            ".read": "auth != null && root.child('schools').child($school).child('members').child($student).child('active').val() === true && root.child('schools').child($school).child('members').child($student).child('role').val() === 'student' && root.child('schools').child($school).child('consent').child($student).child('active').val() === true && auth.uid === $student",
+            ".indexOn": [
+              "createdAt"
+            ]
+          }
+        },
+        "classFeed": {
+          "$class": {
+            "$student": {
+              ".read": "auth != null && root.child('schools').child($school).child('members').child($student).child('active').val() === true && root.child('schools').child($school).child('members').child($student).child('role').val() === 'student' && root.child('schools').child($school).child('consent').child($student).child('active').val() === true && root.child('schools').child($school).child('classes').child($class).child($student).val() === true && root.child('schools').child($school).child('classes').child($class).child(auth.uid).val() === true && ((root.child('schools').child($school).child('members').child(auth.uid).child('active').val() === true && root.child('schools').child($school).child('members').child(auth.uid).child('role').val() === 'teacher') || (root.child('schools').child($school).child('members').child(auth.uid).child('active').val() === true && root.child('schools').child($school).child('members').child(auth.uid).child('role').val() === 'student' && root.child('schools').child($school).child('consent').child(auth.uid).child('active').val() === true))",
+              ".indexOn": [
+                "createdAt"
+              ]
+            }
+          }
+        },
+        "parentFeed": {
+          "$parent": {
+            "$student": {
+              ".read": "auth != null && root.child('schools').child($school).child('members').child($student).child('active').val() === true && root.child('schools').child($school).child('members').child($student).child('role').val() === 'student' && root.child('schools').child($school).child('consent').child($student).child('active').val() === true && root.child('schools').child($school).child('members').child($parent).child('active').val() === true && root.child('schools').child($school).child('members').child($parent).child('role').val() === 'parent' && root.child('schools').child($school).child('guardians').child($student).child($parent).val() === true && auth.uid === $parent",
+              ".indexOn": [
+                "createdAt"
+              ]
+            }
+          }
+        },
+        "classThreads": {
+          "$class": {
+            "$student": {
+              "$post": {
+                ".read": "auth != null && root.child('schools').child($school).child('members').child($student).child('active').val() === true && root.child('schools').child($school).child('members').child($student).child('role').val() === 'student' && root.child('schools').child($school).child('consent').child($student).child('active').val() === true && root.child('schools').child($school).child('classes').child($class).child($student).val() === true && root.child('schools').child($school).child('classes').child($class).child(auth.uid).val() === true && ((root.child('schools').child($school).child('members').child(auth.uid).child('active').val() === true && root.child('schools').child($school).child('members').child(auth.uid).child('role').val() === 'teacher') || (root.child('schools').child($school).child('members').child(auth.uid).child('active').val() === true && root.child('schools').child($school).child('members').child(auth.uid).child('role').val() === 'student' && root.child('schools').child($school).child('consent').child(auth.uid).child('active').val() === true)) && root.child('schools').child($school).child('classFeed').child($class).child($student).child($post).exists()",
+                ".indexOn": [
+                  "createdAt"
+                ]
+              }
+            }
+          }
+        },
+        "parentThreads": {
+          "$parent": {
+            "$student": {
+              "$post": {
+                ".read": "auth != null && root.child('schools').child($school).child('members').child($student).child('active').val() === true && root.child('schools').child($school).child('members').child($student).child('role').val() === 'student' && root.child('schools').child($school).child('consent').child($student).child('active').val() === true && root.child('schools').child($school).child('members').child($parent).child('active').val() === true && root.child('schools').child($school).child('members').child($parent).child('role').val() === 'parent' && root.child('schools').child($school).child('guardians').child($student).child($parent).val() === true && (auth.uid === $parent || auth.uid === $student) && root.child('schools').child($school).child('parentFeed').child($parent).child($student).child($post).exists()",
+                ".indexOn": [
+                  "createdAt"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
