@@ -4,7 +4,21 @@
 
 **A learning journal for progress beyond marks.** Students can connect a first try to a later attempt, ask for a hint and share selected work with family. Teachers offer feedback and optional challenges. Families have a separate conversation. The focus timer is private and never used to rank students.
 
-[Try Bloom](https://bloom-learning-garden.purelute1025.chatgpt.site) · [Architecture and operations](GARDEN.md) · [Test matrix](TEST_MATRIX.md) · [Contributor guide](agent.md)
+[Try Bloom](https://bloom-learning-garden.purelute1025.chatgpt.site) · [Architecture and operations](GARDEN.md) · [Test matrix](TEST_MATRIX.md) · [Contributor guide](AGENTS.md)
+
+[![Bloom checks](https://github.com/ArindamSr/Bloom/actions/workflows/bloom.yml/badge.svg)](https://github.com/ArindamSr/Bloom/actions/workflows/bloom.yml)
+
+## Reviews and automation
+
+The [GitHub workflow](.github/workflows/bloom.yml) checks pushes to main and pull requests. It scans tracked paths and text for common credential patterns, builds the Worker and runs regression and keyboard tests with fictional data. It has read-only repository permissions and no deployment step. Monday runs at 02:17 UTC and manual runs also check the dependency lockfile for advisories. GitHub may delay scheduled runs.
+
+Use `@codex review` on a pull request when the GitHub integration has access. A posted request is distinct from a completed review. [Review guidelines](AGENTS.md) explain how to assess privacy and usability regressions.
+
+| Repository skill | Example request |
+| --- | --- |
+| [Privacy](.agents/skills/bloom-privacy/SKILL.md) | `$bloom-privacy` Check what a new parent can see after relinking. |
+| [Design](.agents/skills/bloom-design/SKILL.md) | `$bloom-design` Check keyboard focus and reduced motion. |
+| [Testing](.agents/skills/bloom-testing/SKILL.md) | `$bloom-testing` Reproduce the failing CI step locally. |
 
 ## Quick start for a fresh clone
 
