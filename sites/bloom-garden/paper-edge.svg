@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 410" preserveAspectRatio="none">
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
+<clipPath id="edge"><path d="M0 0H1440V320C1230 219 1050 427 828 368S523 289 310 356Q136 408 0 335Z"/></clipPath></defs>
+<g clip-path="url(#edge)"><path fill="#faf9ef" d="M0 0H1440V410H0z"/><path filter="url(#grain)" opacity=".25" d="M0 0H1440V410H0z"/></g></svg>

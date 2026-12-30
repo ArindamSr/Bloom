@@ -46,3 +46,43 @@
 }
 @media(max-width:410px){.garden-end .end-links{grid-template-columns:minmax(0,1fr)}.garden-end .end-credit{flex-direction:column}}
 
+/* One continuous sky runs behind the portrait papers and the flight journal. */
+.front .scroll-art{position:relative;isolation:isolate}
+.front .scroll-art:before,.front .chapter:before,.front .front-answers:before{
+ content:"";position:absolute;inset-inline:calc(50% - 50cqw);pointer-events:none;z-index:-1
+}
+.front .scroll-art:before{inset-block:0;background:#809af4 url('/constellation.svg') center top / max(100%,1100px) auto repeat-y}
+.front .roles-band{padding-top:0;padding-bottom:clamp(80px,10vw,164px)}
+.front .chapter{position:relative;padding-block:clamp(50px,6vw,100px) 36px}
+.front .chapter:before{top:-2px;bottom:-145px;background:url('/paper-edge.svg') center/100% 100% no-repeat}
+.front .chapter h2:after{content:"";display:inline-block;width:.56em;height:.72em;vertical-align:top;margin-left:.1em;background:#ffb209;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 60%,50% 100%,39% 60%,0 50%,39% 39%)}
+.front .people-grid{margin-top:54px;gap:clamp(18px,2.6vw,42px)}
+.front .people-grid>section{position:relative;background:#fff5df;border-radius:12px;padding:clamp(12px,1.4vw,22px);box-shadow:0 7px #243f4c,0 17px 24px #243f4c26}
+.front .people-grid>section:before{content:"";position:absolute;top:-13px;left:33%;width:34%;height:32px;background:#ffce57e8;transform:rotate(-6deg);z-index:1;clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,98% 60%,100% 80%,98% 100%,0 100%,2% 80%,0 60%,2% 40%,0 20%)}
+.front .people-grid>section:nth-child(2):before{background:#f1b8e5ed;transform:rotate(5deg)}
+.front .people-grid>section:nth-child(3):before{background:#ff9059e8}
+.front .people-grid .portrait img{border-radius:7px}
+.front .people-grid h3{margin:24px 4px 10px}
+.front .people-grid p{margin:0 4px 12px}
+.front .paper-story{position:relative;box-shadow:0 8px #102f27;outline:3px solid #fff0d8;outline-offset:-3px}
+.front .paper-story:before{content:"";position:absolute;width:90px;height:110px;right:3%;top:-58px;background:#ffce3d;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 38%)}
+.front .front-answers{position:relative;margin-top:clamp(115px,13vw,220px);padding-bottom:clamp(90px,10vw,148px)}
+.front .front-answers:before{top:-90px;bottom:-2px;transform:rotate(180deg);background:url('/paper-edge.svg') center bottom/100% 340px no-repeat,linear-gradient(#faf9ef,#faf9ef) top/100% calc(100% - 170px) no-repeat}
+.front .front-answers h2:after{content:"";display:block;width:89%;aspect-ratio:490/175;background:url('/orbit.svg') center/contain no-repeat;margin-top:26px}
+.personal:has(#login:not([hidden])) .garden-end{position:relative}
+.personal:has(#login:not([hidden])) .garden-end:before{content:"";position:absolute;inset:-46px 0 auto;height:47px;background:#103e35;border-radius:70% 35% 0 0/100% 100% 0 0}
+@media(min-width:801px){
+ .front .people-grid>section:first-child{transform:rotate(-1.6deg)}
+ .front .people-grid>section:nth-child(2){transform:translateY(24px)}
+ .front .people-grid>section:last-child{transform:rotate(1.6deg)}
+}
+@media(max-width:800px){
+ .front .scroll-art:before{background-size:115% auto}
+ .front .chapter{padding-bottom:0;gap:10px}
+ .front .people-grid{gap:65px;padding-inline:3%}
+ .front .paper-story:before{width:54px;height:66px;top:-33px}
+ .front .front-answers{padding-top:24px;gap:0}
+ .front .front-answers h2:after{width:min(75%,320px);margin:18px auto}
+ .front .front-answers:before{top:-82px}
+}
+
