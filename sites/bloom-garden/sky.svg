@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" preserveAspectRatio="none">
+<defs>
+ <path id="spark" d="M0-42Q3-4 33 0Q4 3 0 42Q-4 5-33 0Q-2-4 0-42Z"/>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="#809af4" d="M0 0H1440V760H0z"/>
+<path fill="#fff0d8" d="M0 8C235 44 408-43 625 52C833 136 692 305 761 434S694 746 511 733L0 760Z"/>
+<path fill="none" stroke="#154942" stroke-width="4" stroke-dasharray="12 14" stroke-linecap="round" d="M-45 660C87 608 205 764 460 662S465 515 526 625S780 669 816 569"/>
+<path fill="#f96024" d="M509 667L642 612L579 709L561 674Z"/><path fill="#942f1b" d="M561 674L642 612L550 680L544 711Z"/>
+<use href="#spark" x="630" y="198" fill="#ffb804"/><use href="#spark" x="1404" y="190" fill="#ffdf5c"/>
+<use href="#spark" transform="translate(574 248) scale(.47)" fill="#ed6322"/>
+<use href="#spark" transform="translate(1380 580) scale(.6)" fill="#fff0d8"/>
+<g transform="translate(739 57) rotate(-22)"><circle r="43" fill="#e9afe2"/><path fill="none" stroke="#ff7520" stroke-width="10" d="M-41-10C-121-5-76 16 0 14S120-2 41-11"/></g>
+<path fill="#faf9ef" d="M0 722Q165 686 426 735T970 728T1440 698V760H0Z"/>
+<path filter="url(#paper)" opacity=".25" d="M0 0H1440V760H0z"/>
+</svg>
