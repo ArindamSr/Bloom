@@ -1,6 +1,7 @@
 import {fields,initial,multi,providers} from './preferences.js';
 const $=q=>document.querySelector(q);
 const panel=$('#personalize');
+const aiDisabled=document.body.classList.contains('release');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chosen=(p,k)=>p[k]?.split('|').filter(Boolean)||[];
 const faces={Bloom:'🌼',Comet:'☄️',Leaf:'🌱',Wave:'🌊',Star:'⭐',Owl:'🦉'};
@@ -22,7 +23,7 @@ function appearance(p){
 }
 function setupBody(){
  const p=draft,who=view.role;
- if(document.body.classList.contains('release')){
+ if(aiDisabled){
    if(step===4)return controls(p,'avatar')+'<p>AI connections are disabled in this community.</p>'+controls(p,'suggestions');
    if(step===6)return '<p>Learning preferences are private to this account. AI connections are disabled.</p>'+['customize','remember','goalMemory'].map(k=>select(p,k)).join('')+'<button data-forget>Forget preferences</button>';
    if(step===7)return '<div class="tryout"><h2>'+esc(p.theme)+'</h2><p>'+esc(p.goals.replaceAll('|',' · ')||'Explore freely')+'</p></div><p>Save your choices to your private profile. Change or remove them in My Bloom.</p>';
@@ -121,13 +122,14 @@ export function attach(actions){
 export function refresh(s,op){
  view=s;
  if(!Object.hasOwn(modes,s?.role))return clear();
- $('#customize').hidden=false;$('#assistant').hidden=document.body.classList.contains('release');
+ $('#customize').hidden=false;$('#assistant').hidden=aiDisabled;
  const stamp=JSON.stringify(s.preferences||{});
  if(stamp!==rev||op==='personalize'||op==='forget'){
    if(op!=='personalize')sessionOnly=null;
    if(op!=='personalize'&&rev){disconnect();if(mode==='ai')close()}
    prefs={...initial,...(sessionOnly||s.preferences)};rev=stamp;
-   app.apply(prefs);
+   // Restrict only the workspace view. Keep saved preferences intact for AI-enabled builds.
+   app.apply(aiDisabled?{...prefs,show:'Hide',analysis:'No'}:prefs);
    if(mode!=='setup')appearance(prefs);
  }
  $('#assistant').textContent=prefs.show==='Show'?faces[prefs.avatar]+' '+prefs.companion+' · AI':'AI studio';
@@ -183,7 +185,7 @@ function disconnect(){
  cancel();secret='';models=[];model='';chat=[];verified.clear();output='';partial=false;include=false;selected='';context='';
 }
 function ai(tool,attempt){
- if(!view?.role||document.body.classList.contains('release'))return;
+ if(!view?.role||aiDisabled)return;
  if(!modes[view.role].includes(tool))tool=modes[view.role].includes(activeTool)?activeTool:modes[view.role][0];
  if(tool!==activeTool||attempt){output='';context='';selected='';include=false}
  activeTool=tool;mode='ai';
